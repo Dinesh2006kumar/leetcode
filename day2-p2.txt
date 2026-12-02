@@ -1,0 +1,22 @@
+class Solution {
+    public int numDifferentIntegers(String word) {
+        HashSet<String> set = new HashSet<>();
+        int i = 0;
+        while (i < word.length()) {
+            if (Character.isDigit(word.charAt(i))) {
+                int start = i;
+                while (i < word.length() &&
+                       Character.isDigit(word.charAt(i))) {
+                    i++;
+                }
+                String num = word.substring(start, i);
+                num = num.replaceFirst("^0+(?!$)", "");
+                set.add(num);
+            } else {
+                i++;
+            }
+        }
+        
+        return set.size();
+    }
+}
