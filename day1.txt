@@ -13,7 +13,6 @@ class Solution {
         long ab = lcm(a, b);
         long bc = lcm(b, c);
         long ac = lcm(a, c);
-
         long abc = lcm(ab, c);
 
         long low = 1;
