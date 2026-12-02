@@ -1,0 +1,20 @@
+class Solution {
+    public int canBeTypedWords(String text, String brokenLetters) {
+       int count =0;
+       String data[] = text.split("\\s+");
+       for(int i=0;i<data.length;i++){
+        boolean isTrue = true;
+        for(int j=0;j<brokenLetters.length();j++){
+             char ch = brokenLetters.charAt(j);
+             if(data[i].indexOf(ch)!=-1){
+                isTrue = false;
+                break;
+             }
+        }
+        if(isTrue){
+            count++;
+        }
+       }
+       return count; 
+    }
+}
