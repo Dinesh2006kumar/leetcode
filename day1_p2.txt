@@ -8,6 +8,7 @@ class Solution {
                 count++;
                 if (count == 1) {
                     first = i;
+                    
                 } 
                 else if (count == 2) {
                     second = i;
