@@ -1,0 +1,44 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean leafSimilar(TreeNode root1, TreeNode root2) {
+        ArrayList<Integer> ans1 = new ArrayList<>();
+        ArrayList<Integer> ans2 = new ArrayList<>();
+        inorder(root1,ans1);
+        inorder(root2,ans2);
+        if(ans1.size()!=ans2.size()){
+            return false;
+        }
+        for(int i=0;i<ans1.size();i++){
+            if(!ans1.get(i).equals(ans2.get(i))){
+                return false;
+            }
+        }
+        return true;
+
+    }
+    public void inorder(TreeNode root,List<Integer> ans){
+        if(root==null){
+            return ;
+        }
+        inorder(root.left,ans);
+        if(root.left==null && root.right==null){
+            ans.add(root.val);
+            return ;
+        }
+        inorder(root.right,ans);
+    }
+}
