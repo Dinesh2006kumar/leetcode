@@ -21,6 +21,8 @@ class Solution {
         return root;
      }
 
+     
+
      return lefty!=null?lefty:righty;
     }
 }
